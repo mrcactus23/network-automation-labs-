@@ -1,0 +1,16 @@
+- name: Gather Cisco IOS facts and print hostname/version
+  hosts: routers                # Target the inventory group named 'routers'
+  gather_facts: false           # Do not use default Ansible fact gathering
+  connection: network_cli       # Use network CLI transport for IOS devices
+  become: false                 # Do not escalate privileges
+  vars:
+    ansible_network_os: ios     # Specify the network OS for these hosts
+
+  tasks:
+    - name: Collect all Cisco IOS facts
+      cisco.ios.ios_facts:
+        gather_subset: all        # Collect all available facts from the device
+
+    - name: Print hostname and OS version
+      debug:
+        msg: "Hostname: {{ ansible_net_hostname }}, OS version: {{ ansible_net_version }}"
